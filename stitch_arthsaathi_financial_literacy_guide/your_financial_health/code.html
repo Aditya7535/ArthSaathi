@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ArthSaathi AI - Financial Health Dashboard</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .fill-icon {
+            font-variation-settings: 'FILL' 1;
+        }
+        body {
+            font-family: 'Inter', sans-serif;
+            -webkit-font-smoothing: antialiased;
+        }
+        .soft-lift {
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+        }
+        .bento-grid {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 24px;
+        }
+        @media (max-width: 768px) {
+            .bento-grid {
+                grid-template-columns: 1fr;
+            }
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24 md:pb-0">
+<script id="tailwind-config">
+        tailwind.config = {
+            darkMode: "class",
+            theme: {
+                extend: {
+                    "colors": {
+                        "surface-container-low": "#f3f4f5",
+                        "primary-fixed": "#a3f69c",
+                        "on-primary-fixed-variant": "#005312",
+                        "on-tertiary-fixed": "#311300",
+                        "on-error": "#ffffff",
+                        "outline": "#707a6c",
+                        "on-secondary": "#ffffff",
+                        "on-error-container": "#93000a",
+                        "outline-variant": "#bfcaba",
+                        "error-container": "#ffdad6",
+                        "inverse-on-surface": "#f0f1f2",
+                        "on-tertiary": "#ffffff",
+                        "inverse-surface": "#2e3132",
+                        "tertiary-container": "#ad5600",
+                        "surface-container": "#edeeef",
+                        "on-background": "#191c1d",
+                        "tertiary-fixed-dim": "#ffb786",
+                        "primary-container": "#2e7d32",
+                        "error": "#ba1a1a",
+                        "surface-container-high": "#e7e8e9",
+                        "surface-container-highest": "#e1e3e4",
+                        "surface-variant": "#e1e3e4",
+                        "tertiary": "#884200",
+                        "tertiary-fixed": "#ffdcc6",
+                        "on-primary": "#ffffff",
+                        "surface-dim": "#d9dadb",
+                        "surface-bright": "#f8f9fa",
+                        "on-secondary-fixed-variant": "#00468c",
+                        "surface-container-lowest": "#ffffff",
+                        "on-surface": "#191c1d",
+                        "on-tertiary-container": "#ffeee6",
+                        "secondary-container": "#64a1ff",
+                        "on-primary-fixed": "#002204",
+                        "inverse-primary": "#88d982",
+                        "on-secondary-container": "#003670",
+                        "on-secondary-fixed": "#001b3d",
+                        "on-tertiary-fixed-variant": "#723600",
+                        "background": "#f8f9fa",
+                        "primary": "#0d631b",
+                        "surface": "#f8f9fa",
+                        "secondary": "#005db7",
+                        "surface-tint": "#1b6d24",
+                        "secondary-fixed-dim": "#a9c7ff",
+                        "on-primary-container": "#cbffc2",
+                        "on-surface-variant": "#40493d",
+                        "primary-fixed-dim": "#88d982",
+                        "secondary-fixed": "#d6e3ff"
+                    },
+                    "borderRadius": {
+                        "DEFAULT": "0.25rem",
+                        "lg": "0.5rem",
+                        "xl": "0.75rem",
+                        "full": "9999px"
+                    },
+                    "spacing": {
+                        "stack-sm": "12px",
+                        "stack-lg": "40px",
+                        "unit": "8px",
+                        "container-margin": "20px",
+                        "touch-target-min": "48px",
+                        "stack-md": "24px",
+                        "gutter": "16px"
+                    },
+                    "fontFamily": {
+                        "headline-md": ["Inter"],
+                        "label-lg": ["Inter"],
+                        "body-md": ["Inter"],
+                        "label-md": ["Inter"],
+                        "body-lg": ["Inter"],
+                        "headline-lg-mobile": ["Inter"],
+                        "headline-lg": ["Inter"],
+                        "body-lg-mobile": ["Inter"],
+                        "display-lg": ["Inter"]
+                    },
+                    "fontSize": {
+                        "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                        "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                        "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                        "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                        "headline-lg-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "700"}],
+                        "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                        "body-lg-mobile": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                        "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+                    }
+                },
+            },
+        }
+    </script>
+<!-- Header / TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-container-margin py-stack-sm sticky top-0 z-50">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">ArthSaathi AI</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high transition-colors p-2 rounded-full cursor-pointer active:scale-95 duration-100">language</span>
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high transition-colors p-2 rounded-full cursor-pointer active:scale-95 duration-100">contrast</span>
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary hover:bg-surface-container-high transition-colors p-2 rounded-full cursor-pointer active:scale-95 duration-100">format_size</span>
+</div>
+</header>
+<!-- Main Content -->
+<main class="px-container-margin py-stack-lg max-w-7xl mx-auto">
+<!-- Welcome Hero -->
+<section class="mb-stack-lg">
+<h1 class="font-display-lg text-display-lg text-on-surface mb-2">Namaste, Rajesh!</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant">Your financial health is looking strong today. Let's keep the momentum going!</p>
+</section>
+<!-- Bento Grid Dashboard -->
+<div class="bento-grid">
+<!-- Monthly Summary - Large Featured Card -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 soft-lift flex flex-col justify-between min-h-[240px]">
+<div>
+<div class="flex items-center gap-2 mb-4">
+<span class="material-symbols-outlined text-secondary" style="font-variation-settings: 'FILL' 1;">calendar_month</span>
+<h2 class="font-headline-md text-headline-md text-on-surface">Monthly Summary</h2>
+</div>
+<p class="font-body-md text-body-md text-on-surface-variant mb-6">You've saved 22% more than last month. Great job!</p>
+</div>
+<div class="flex items-end justify-between">
+<div>
+<span class="font-label-md text-label-md text-on-surface-variant uppercase">Net Surplus</span>
+<div class="font-display-lg text-display-lg text-primary">₹12,450</div>
+</div>
+<div class="bg-primary-container text-on-primary-container px-4 py-2 rounded-full font-label-lg text-label-lg flex items-center gap-1">
+<span class="material-symbols-outlined text-[18px]">trending_up</span>
+                        Excellent
+                    </div>
+</div>
+</div>
+<!-- Savings Card -->
+<div class="md:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-primary-container/10 rounded-lg">
+<span class="material-symbols-outlined text-primary" style="font-variation-settings: 'FILL' 1;">account_balance_wallet</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface-variant">Total Savings</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">₹84,200</p>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[75%]" title="75% of your target reached"></div>
+</div>
+<p class="font-label-md text-label-md text-primary">75% of yearly goal</p>
+</div>
+<!-- Expenses Card -->
+<div class="md:col-span-1 bg-surface-container-lowest border border-outline-variant rounded-xl p-6 flex flex-col gap-4">
+<div class="flex justify-between items-start">
+<div class="p-3 bg-tertiary-fixed/30 rounded-lg">
+<span class="material-symbols-outlined text-tertiary" style="font-variation-settings: 'FILL' 1;">payments</span>
+</div>
+<span class="material-symbols-outlined text-on-surface-variant cursor-pointer">more_vert</span>
+</div>
+<div>
+<h3 class="font-label-lg text-label-lg text-on-surface-variant">Expenses</h3>
+<p class="font-headline-lg text-headline-lg text-on-surface">₹24,300</p>
+</div>
+<div class="w-full bg-surface-container-high h-2 rounded-full overflow-hidden">
+<div class="bg-error h-full w-[90%]" title="High spending alert"></div>
+</div>
+<p class="font-label-md text-label-md text-error">90% of budget used</p>
+</div>
+<!-- AI Insight Card - Wide -->
+<div class="md:col-span-2 bg-secondary-container/10 border border-secondary-container/30 rounded-xl p-6 flex gap-6 items-center">
+<div class="hidden sm:block w-32 h-32 flex-shrink-0 bg-white rounded-full overflow-hidden border-2 border-secondary-container relative">
+<div class="absolute inset-0 bg-gradient-to-br from-secondary-container/40 to-transparent"></div>
+<div class="flex items-center justify-center h-full">
+<span class="material-symbols-outlined text-[64px] text-secondary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+</div>
+<div class="flex-grow">
+<h3 class="font-headline-md text-headline-md text-on-secondary-container flex items-center gap-2">
+                        ArthSaathi Insight
+                        <span class="inline-block w-2 h-2 rounded-full bg-secondary animate-pulse"></span>
+</h3>
+<p class="font-body-md text-body-md text-on-secondary-container mt-2">
+                        "If you switch your current savings account to a high-yield option, you could earn an extra **₹350** every month effortlessly."
+                    </p>
+<button class="mt-4 px-6 py-2 bg-secondary text-white rounded-full font-label-lg text-label-lg hover:shadow-lg transition-shadow active:scale-95">Show Me How</button>
+</div>
+</div>
+<!-- Financial Goals Card -->
+<div class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl p-6">
+<div class="flex justify-between items-center mb-6">
+<h2 class="font-headline-md text-headline-md text-on-surface">My Goals</h2>
+<span class="font-label-lg text-label-lg text-secondary cursor-pointer hover:underline">View All</span>
+</div>
+<div class="space-y-6">
+<!-- Goal 1 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface">Daughter's Education</span>
+<span class="font-label-md text-label-md text-on-surface-variant">₹4.5L / ₹10L</span>
+</div>
+<div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[45%]"></div>
+</div>
+</div>
+<!-- Goal 2 -->
+<div class="space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-label-lg text-label-lg text-on-surface">Home Renovation</span>
+<span class="font-label-md text-label-md text-on-surface-variant">₹85K / ₹2L</span>
+</div>
+<div class="w-full bg-surface-container-high h-3 rounded-full overflow-hidden">
+<div class="bg-primary h-full w-[42%]"></div>
+</div>
+</div>
+</div>
+</div>
+</div>
+<!-- Featured Section Image -->
+<section class="mt-stack-lg rounded-3xl overflow-hidden relative h-64 border border-outline-variant">
+<img alt="Growth visualization" class="w-full h-full object-cover" data-alt="A serene landscape with a small green seedling sprouting from a mound of rich dark soil, symbolizing financial growth and stability. The background is softly blurred with warm morning sunlight filtering through trees, creating a dependable and encouraging atmosphere. The composition is clean and minimalist, echoing a modern institutional brand identity with a high-contrast and professional aesthetic." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDqfD0W3ZkNFd5xJdhyQo_27rHmU3Z5BF83dMujMXWOY0Avx4MoFVvQcTvc0qG7kFjwszDjtrdagnFuRl_FOtcbTQGZWApQAvE9c4GuUqy5SpgRqdoRi-TmYtGDHmtgXOXf0Ll7gjcbKnSDfNLsc8sKc5tnvZLKt1vdFBn1jnc7VdUeB3oFugg94XtkdKzf5J9SK5jm33yjrxy24iaqpJa4F8C9kQSJ-MyrPLQFgfjNpbiX0HxVe6SDrH3uN3Qc-Eu59B38Ojyw8rc"/>
+<div class="absolute inset-0 bg-black/30 flex flex-col justify-end p-8">
+<h2 class="text-white font-headline-lg text-headline-lg">Building your future, together.</h2>
+<p class="text-white/90 font-body-md text-body-md">Personalized schemes and guidance for every life milestone.</p>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant w-full px-container-margin py-stack-lg flex flex-col items-center gap-stack-md">
+<div class="font-headline-md text-primary">ArthSaathi AI</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<span class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">About Us</span>
+<span class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Privacy Policy</span>
+<span class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Security Badges</span>
+<span class="font-body-md text-body-md text-on-surface-variant hover:text-primary transition-colors cursor-pointer">Help Center</span>
+</div>
+<p class="font-body-md text-body-md-mobile text-on-surface-variant text-center">© 2024 ArthSaathi AI. Dependable &amp; Transparent Financial Guidance.</p>
+</footer>
+<!-- BottomNavBar (Mobile only) -->
+<nav class="md:hidden fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-sm">
+<div class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-transform cursor-pointer">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-1 active:scale-90 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Schemes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-1 active:scale-90 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">flag</span>
+<span class="font-label-md text-label-md">My Goals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-1 active:scale-90 transition-transform cursor-pointer">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">Talk to AI</span>
+</div>
+</nav>
+<!-- FAB (Only on relevant screens) -->
+<button class="fixed bottom-24 right-6 md:bottom-12 md:right-12 w-14 h-14 bg-primary text-white rounded-full soft-lift flex items-center justify-center hover:scale-105 active:scale-95 transition-transform z-40">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">add</span>
+</button>
+</body></html>

@@ -1,0 +1,336 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Government Scheme Finder | ArthSaathi AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#a3f69c",
+                    "on-primary-fixed-variant": "#005312",
+                    "on-tertiary-fixed": "#311300",
+                    "on-error": "#ffffff",
+                    "outline": "#707a6c",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bfcaba",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "tertiary-container": "#ad5600",
+                    "surface-container": "#edeeef",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "primary-container": "#2e7d32",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary": "#884200",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#00468c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-container": "#ffeee6",
+                    "secondary-container": "#64a1ff",
+                    "on-primary-fixed": "#002204",
+                    "inverse-primary": "#88d982",
+                    "on-secondary-container": "#003670",
+                    "on-secondary-fixed": "#001b3d",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "background": "#f8f9fa",
+                    "primary": "#0d631b",
+                    "surface": "#f8f9fa",
+                    "secondary": "#005db7",
+                    "surface-tint": "#1b6d24",
+                    "secondary-fixed-dim": "#a9c7ff",
+                    "on-primary-container": "#cbffc2",
+                    "on-surface-variant": "#40493d",
+                    "primary-fixed-dim": "#88d982",
+                    "secondary-fixed": "#d6e3ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "12px",
+                    "stack-lg": "40px",
+                    "unit": "8px",
+                    "container-margin": "20px",
+                    "touch-target-min": "48px",
+                    "stack-md": "24px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg-mobile": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scheme-card:hover {
+            border-color: #0d631b;
+            box-shadow: 0px 4px 12px rgba(0, 0, 0, 0.08);
+        }
+    </style>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-32">
+<!-- TopAppBar -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-container-margin py-stack-sm sticky top-0 z-50">
+<div class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">ArthSaathi AI</div>
+<div class="flex gap-4">
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full">language</span>
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full">contrast</span>
+<span class="material-symbols-outlined text-primary dark:text-inverse-primary cursor-pointer hover:bg-surface-container-high transition-colors p-2 rounded-full">format_size</span>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-container-margin py-stack-md">
+<!-- Hero & Search Section -->
+<section class="mb-stack-lg">
+<h1 class="font-display-lg text-display-lg mb-stack-sm text-primary">Find Government Schemes</h1>
+<p class="font-body-lg text-body-lg text-on-surface-variant mb-stack-md">Discover benefits tailored to your work and location. Simple, clear, and dependable.</p>
+<div class="bg-surface-container-lowest border border-outline-variant p-stack-md rounded-xl shadow-sm space-y-gutter">
+<!-- Occupation Chips -->
+<div>
+<label class="font-label-lg text-label-lg block mb-2 text-on-surface-variant">Who are you?</label>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border-2 border-primary bg-primary text-on-primary font-label-md text-label-md flex items-center gap-1 transition-all">
+<span class="material-symbols-outlined text-[18px]">agriculture</span> Farmer
+                        </button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[18px]">school</span> Teacher
+                        </button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[18px]">work</span> Labourer
+                        </button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[18px]">store</span> Small Business
+                        </button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface-variant font-label-md text-label-md flex items-center gap-1 hover:border-secondary transition-all">
+<span class="material-symbols-outlined text-[18px]">face_6</span> Senior Citizen
+                        </button>
+</div>
+</div>
+<!-- State Filter & Search -->
+<div class="grid grid-cols-1 md:grid-cols-2 gap-gutter">
+<div class="relative">
+<label class="font-label-lg text-label-lg block mb-2 text-on-surface-variant">Your State</label>
+<select class="w-full h-touch-target-min border-2 border-outline-variant focus:border-primary rounded-lg bg-surface px-4 appearance-none font-body-md text-body-md">
+<option>Select State</option>
+<option selected="">Uttar Pradesh</option>
+<option>Maharashtra</option>
+<option>Karnataka</option>
+<option>Tamil Nadu</option>
+</select>
+<span class="material-symbols-outlined absolute right-3 top-[44px] pointer-events-none">expand_more</span>
+</div>
+<div>
+<label class="font-label-lg text-label-lg block mb-2 text-on-surface-variant">Search Keywords</label>
+<div class="relative">
+<input class="w-full h-touch-target-min border-2 border-outline-variant focus:border-primary rounded-lg bg-surface px-4 pl-10 font-body-md text-body-md" placeholder="e.g. Pension, Subsidy" type="text"/>
+<span class="material-symbols-outlined absolute left-3 top-3 text-on-surface-variant">search</span>
+</div>
+</div>
+</div>
+</div>
+</section>
+<!-- Schemes List -->
+<section class="space-y-stack-md">
+<h2 class="font-headline-md text-headline-md border-b-2 border-primary-fixed inline-block pb-1 mb-2">Available Schemes (14)</h2>
+<!-- Scheme Item 1 -->
+<div class="scheme-card bg-surface-container-lowest border border-outline-variant p-6 rounded-xl transition-all duration-200">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-md text-label-md">Central Government</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded font-label-md text-label-md">Direct Benefit</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">PM-Kisan Samman Nidhi</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Financial assistance of ₹6,000 per year in three equal installments to all landholding farmer families across the country.</p>
+<div class="flex flex-wrap gap-stack-sm text-on-surface-variant">
+<div class="flex items-center gap-1 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-primary">verified</span>
+                                Requires Aadhaar
+                            </div>
+<div class="flex items-center gap-1 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-primary">event_available</span>
+                                Annual Benefit
+                            </div>
+</div>
+</div>
+<div class="flex flex-col gap-2 w-full md:w-auto">
+<button class="bg-primary text-on-primary h-touch-target-min px-6 rounded-lg font-label-lg text-label-lg shadow-sm hover:brightness-110 active:scale-95 transition-all">
+                            Check Eligibility
+                        </button>
+<button class="border-2 border-secondary text-secondary h-touch-target-min px-6 rounded-lg font-label-lg text-label-lg hover:bg-secondary-container/10 active:scale-95 transition-all">
+                            How to Apply
+                        </button>
+</div>
+</div>
+</div>
+<!-- Scheme Item 2 -->
+<div class="scheme-card bg-surface-container-lowest border border-outline-variant p-6 rounded-xl transition-all duration-200">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-md text-label-md">State Government</span>
+<span class="bg-primary-fixed text-on-primary-fixed-variant px-2 py-0.5 rounded font-label-md text-label-md">Housing</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Mukhyamantri Awas Yojana</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">Providing affordable housing to low-income residents of Uttar Pradesh. Financial subsidy for building new homes or repairing old ones.</p>
+<div class="flex flex-wrap gap-stack-sm text-on-surface-variant">
+<div class="flex items-center gap-1 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-primary">groups</span>
+                                Income based
+                            </div>
+<div class="flex items-center gap-1 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-primary">home</span>
+                                Rural &amp; Urban
+                            </div>
+</div>
+</div>
+<div class="flex flex-col gap-2 w-full md:w-auto">
+<button class="bg-primary text-on-primary h-touch-target-min px-6 rounded-lg font-label-lg text-label-lg shadow-sm hover:brightness-110 active:scale-95 transition-all">
+                            Check Eligibility
+                        </button>
+<button class="border-2 border-secondary text-secondary h-touch-target-min px-6 rounded-lg font-label-lg text-label-lg hover:bg-secondary-container/10 active:scale-95 transition-all">
+                            How to Apply
+                        </button>
+</div>
+</div>
+</div>
+<!-- Scheme Item 3 -->
+<div class="scheme-card bg-surface-container-lowest border border-outline-variant p-6 rounded-xl transition-all duration-200">
+<div class="flex flex-col md:flex-row md:items-start justify-between gap-4">
+<div class="flex-1">
+<div class="flex items-center gap-2 mb-2">
+<span class="bg-secondary-container text-on-secondary-container px-2 py-0.5 rounded font-label-md text-label-md">Central Government</span>
+<span class="bg-tertiary-fixed text-on-tertiary-fixed-variant px-2 py-0.5 rounded font-label-md text-label-md">Insurance</span>
+</div>
+<h3 class="font-headline-md text-headline-md text-primary mb-2">Ayushman Bharat (PM-JAY)</h3>
+<p class="font-body-md text-body-md text-on-surface-variant mb-4">World's largest health insurance scheme providing a cover of ₹5 lakh per family per year for secondary and tertiary care hospitalization.</p>
+<div class="flex flex-wrap gap-stack-sm text-on-surface-variant">
+<div class="flex items-center gap-1 font-label-lg text-label-lg">
+<span class="material-symbols-outlined text-primary">medical_services</span>
+                                Cashless Hospitalization
+                            </div>
+</div>
+</div>
+<div class="flex flex-col gap-2 w-full md:w-auto">
+<button class="bg-primary text-on-primary h-touch-target-min px-6 rounded-lg font-label-lg text-label-lg shadow-sm hover:brightness-110 active:scale-95 transition-all">
+                            Check Eligibility
+                        </button>
+<button class="border-2 border-secondary text-secondary h-touch-target-min px-6 rounded-lg font-label-lg text-label-lg hover:bg-secondary-container/10 active:scale-95 transition-all">
+                            How to Apply
+                        </button>
+</div>
+</div>
+</div>
+</section>
+<!-- AI Assistant Promo -->
+<section class="mt-stack-lg bg-primary-container text-on-primary-container p-stack-md rounded-2xl flex flex-col md:flex-row items-center gap-6">
+<div class="w-24 h-24 bg-surface rounded-full flex items-center justify-center shrink-0">
+<span class="material-symbols-outlined text-[48px] text-primary" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+</div>
+<div class="text-center md:text-left">
+<h3 class="font-headline-lg-mobile text-headline-lg-mobile mb-1">Confused? Ask ArthSaathi AI</h3>
+<p class="font-body-md text-body-md mb-4 opacity-90">Send a voice note or type your question. I'll find exactly which schemes you can apply for in your local language.</p>
+<button class="bg-surface text-primary font-label-lg text-label-lg px-8 py-3 rounded-full hover:bg-surface-bright transition-all shadow-md">
+                    Start AI Chat
+                </button>
+</div>
+</section>
+</main>
+<!-- BottomNavBar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-sm">
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Schemes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">flag</span>
+<span class="font-label-md text-label-md">My Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant p-2" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">Talk to AI</span>
+</a>
+</nav>
+<!-- Footer (Mobile Simple) -->
+<footer class="w-full px-container-margin py-stack-lg flex flex-col items-center gap-stack-md bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant mt-12 mb-20">
+<div class="font-headline-md text-primary">ArthSaathi AI</div>
+<p class="font-body-md text-body-md text-on-surface-variant text-center max-w-xs">
+            © 2024 ArthSaathi AI. Dependable &amp; Transparent Financial Guidance.
+        </p>
+<div class="flex flex-wrap justify-center gap-4">
+<span class="text-on-surface-variant font-label-lg text-label-lg cursor-pointer hover:text-primary">About Us</span>
+<span class="text-on-surface-variant font-label-lg text-label-lg cursor-pointer hover:text-primary">Privacy Policy</span>
+<span class="text-on-surface-variant font-label-lg text-label-lg cursor-pointer hover:text-primary">Help Center</span>
+</div>
+</footer>
+<!-- FAB (Contextual for Chat) -->
+<div class="fixed bottom-24 right-container-margin z-50 md:hidden">
+<button class="w-14 h-14 bg-secondary text-on-secondary rounded-full flex items-center justify-center shadow-[0px_4px_12px_rgba(0,0,0,0.15)] active:scale-90 transition-transform">
+<span class="material-symbols-outlined text-[28px]" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+</div>
+<script>
+        // Simple Interaction logic
+        document.querySelectorAll('button').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const ripple = document.createElement('div');
+                ripple.className = 'absolute bg-white/30 rounded-full animate-ping';
+                ripple.style.width = '20px';
+                ripple.style.height = '20px';
+                ripple.style.left = `${e.offsetX}px`;
+                ripple.style.top = `${e.offsetY}px`;
+                btn.classList.add('relative', 'overflow-hidden');
+                btn.appendChild(ripple);
+                setTimeout(() => ripple.remove(), 500);
+            });
+        });
+    </script>
+</body></html>

@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Learning Center - ArthSaathi AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+    tailwind.config = {
+      darkMode: "class",
+      theme: {
+        extend: {
+          "colors": {
+                  "surface-container-low": "#f3f4f5",
+                  "primary-fixed": "#a3f69c",
+                  "on-primary-fixed-variant": "#005312",
+                  "on-tertiary-fixed": "#311300",
+                  "on-error": "#ffffff",
+                  "outline": "#707a6c",
+                  "on-secondary": "#ffffff",
+                  "on-error-container": "#93000a",
+                  "outline-variant": "#bfcaba",
+                  "error-container": "#ffdad6",
+                  "inverse-on-surface": "#f0f1f2",
+                  "on-tertiary": "#ffffff",
+                  "inverse-surface": "#2e3132",
+                  "tertiary-container": "#ad5600",
+                  "surface-container": "#edeeef",
+                  "on-background": "#191c1d",
+                  "tertiary-fixed-dim": "#ffb786",
+                  "primary-container": "#2e7d32",
+                  "error": "#ba1a1a",
+                  "surface-container-high": "#e7e8e9",
+                  "surface-container-highest": "#e1e3e4",
+                  "surface-variant": "#e1e3e4",
+                  "tertiary": "#884200",
+                  "tertiary-fixed": "#ffdcc6",
+                  "on-primary": "#ffffff",
+                  "surface-dim": "#d9dadb",
+                  "surface-bright": "#f8f9fa",
+                  "on-secondary-fixed-variant": "#00468c",
+                  "surface-container-lowest": "#ffffff",
+                  "on-surface": "#191c1d",
+                  "on-tertiary-container": "#ffeee6",
+                  "secondary-container": "#64a1ff",
+                  "on-primary-fixed": "#002204",
+                  "inverse-primary": "#88d982",
+                  "on-secondary-container": "#003670",
+                  "on-secondary-fixed": "#001b3d",
+                  "on-tertiary-fixed-variant": "#723600",
+                  "background": "#f8f9fa",
+                  "primary": "#0d631b",
+                  "surface": "#f8f9fa",
+                  "secondary": "#005db7",
+                  "surface-tint": "#1b6d24",
+                  "secondary-fixed-dim": "#a9c7ff",
+                  "on-primary-container": "#cbffc2",
+                  "on-surface-variant": "#40493d",
+                  "primary-fixed-dim": "#88d982",
+                  "secondary-fixed": "#d6e3ff"
+          },
+          "borderRadius": {
+                  "DEFAULT": "0.25rem",
+                  "lg": "0.5rem",
+                  "xl": "0.75rem",
+                  "full": "9999px"
+          },
+          "spacing": {
+                  "stack-sm": "12px",
+                  "stack-lg": "40px",
+                  "unit": "8px",
+                  "container-margin": "20px",
+                  "touch-target-min": "48px",
+                  "stack-md": "24px",
+                  "gutter": "16px"
+          },
+          "fontFamily": {
+                  "headline-md": ["Inter"],
+                  "label-lg": ["Inter"],
+                  "body-md": ["Inter"],
+                  "label-md": ["Inter"],
+                  "body-lg": ["Inter"],
+                  "headline-lg-mobile": ["Inter"],
+                  "headline-lg": ["Inter"],
+                  "body-lg-mobile": ["Inter"],
+                  "display-lg": ["Inter"]
+          },
+          "fontSize": {
+                  "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                  "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                  "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                  "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                  "headline-lg-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "700"}],
+                  "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                  "body-lg-mobile": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                  "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+          }
+        },
+      },
+    }
+  </script>
+<style>
+    body { font-family: 'Inter', sans-serif; background-color: #f8f9fa; }
+    .material-symbols-outlined {
+      font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+    }
+    .custom-scrollbar::-webkit-scrollbar { width: 4px; }
+    .custom-scrollbar::-webkit-scrollbar-track { background: transparent; }
+    .custom-scrollbar::-webkit-scrollbar-thumb { background: #bfcaba; border-radius: 10px; }
+    .progress-pulse { animation: pulse 2s cubic-bezier(0.4, 0, 0.6, 1) infinite; }
+    @keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .7; } }
+  </style>
+</head>
+<body class="bg-surface text-on-surface">
+<!-- Top Navigation Shell -->
+<header class="bg-surface dark:bg-surface-dim border-b border-outline-variant dark:border-outline fixed top-0 left-0 w-full z-50 flex justify-between items-center w-full px-container-margin py-stack-sm">
+<div class="flex items-center gap-2">
+<span class="material-symbols-outlined text-primary text-3xl">school</span>
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">ArthSaathi AI</h1>
+</div>
+<div class="flex items-center gap-4">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full" title="Switch Language">
+<span class="material-symbols-outlined text-on-surface-variant">language</span>
+</button>
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full">
+<span class="material-symbols-outlined text-on-surface-variant">account_circle</span>
+</button>
+</div>
+</header>
+<main class="pt-24 pb-32 px-container-margin max-w-4xl mx-auto">
+<!-- Progress Header -->
+<section class="mb-stack-lg">
+<div class="flex items-center justify-between mb-2">
+<span class="font-label-lg text-label-lg text-on-surface-variant uppercase tracking-wider">Your Learning Journey</span>
+<span class="font-label-lg text-label-lg text-primary font-bold">Step 2 of 4</span>
+</div>
+<div class="h-3 w-full bg-surface-container-highest rounded-full overflow-hidden flex">
+<div class="h-full bg-primary-container w-1/4 border-r border-white"></div>
+<div class="h-full bg-primary w-1/4 progress-pulse"></div>
+<div class="h-full w-1/2"></div>
+</div>
+<p class="font-body-md text-body-md-mobile text-on-surface-variant mt-stack-sm">You're making great progress! Finish this lesson to unlock "Planning for the Future".</p>
+</section>
+<!-- Language Selector Chips -->
+<section class="mb-stack-lg overflow-x-auto whitespace-nowrap pb-2 custom-scrollbar flex gap-2">
+<button class="px-6 py-2 rounded-full border-2 border-primary bg-primary-container text-on-primary-container font-label-lg text-label-lg flex items-center gap-2">
+        English <span class="material-symbols-outlined text-[18px]">check_circle</span>
+</button>
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">
+        हिंदी
+      </button>
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">
+        বাংলা
+      </button>
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">
+        தமிழ்
+      </button>
+<button class="px-6 py-2 rounded-full border border-outline-variant bg-surface text-on-surface-variant font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">
+        मराठी
+      </button>
+</section>
+<!-- Active Lesson Card (Bento-style layout) -->
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+<!-- Main Content Card -->
+<article class="md:col-span-2 bg-surface-container-lowest border border-outline-variant rounded-xl overflow-hidden shadow-sm hover:shadow-md transition-shadow">
+<div class="relative h-48 w-full overflow-hidden">
+<img class="w-full h-full object-cover" data-alt="A brightly lit, clean tabletop featuring a piggy bank, some copper coins, and a simple calculator. The aesthetic is clean and modern, using soft natural daylight from a window to create a dependable and friendly atmosphere. The background is a soft beige color, ensuring a professional and institutional feel typical of financial literacy tools." src="https://lh3.googleusercontent.com/aida-public/AB6AXuAxBho7KzlMks5tl_gPn_rqVSCrjPunIXobbnL62_NLoz_uaU8FJa1KLFGpuIsBgwxWE_uL0GGepPbUaYy3OOgKIaBP3g7wKV8IWTBQgCCS2b_lpYPYA_ktKdPayWJm2LcDXrDJowk7pRVAQ0RweWj_5CgoR9sbIBfYRW_6o6JfBcaERMi7tP1AXKECBnRA9W2eTWSPLd6AEhiCOGDxuIWduJbYWAGAyh9723GcUoX1-wuZybXEOmQ0oWsfc0T9DR_smFRPBhXpAjk"/>
+<div class="absolute inset-0 bg-gradient-to-t from-black/60 to-transparent flex items-end p-stack-md">
+<h2 class="font-headline-lg-mobile text-headline-lg-mobile text-white">Lesson 2: Managing Daily Expenses</h2>
+</div>
+</div>
+<div class="p-stack-md space-y-stack-md">
+<div class="flex items-start gap-4">
+<button class="w-12 h-12 flex-shrink-0 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center active:scale-90 transition-transform shadow-sm" onclick="playAudio('intro')" title="Listen to Explanation">
+<span class="material-symbols-outlined" data-weight="fill">volume_up</span>
+</button>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md mb-2">Track what you spend</h3>
+<p class="font-body-md text-body-md-mobile text-on-surface-variant leading-relaxed">
+                Just like a shopkeeper keeps a diary of every item sold, keeping a small record of your daily spending on tea, travel, or groceries helps you see where your money goes. 
+              </p>
+</div>
+</div>
+<div class="bg-surface-container-low rounded-lg p-stack-md border-l-4 border-primary">
+<div class="flex items-center gap-2 mb-2 text-primary font-bold">
+<span class="material-symbols-outlined">lightbulb</span>
+<span class="font-label-lg text-label-lg">Smart Tip</span>
+</div>
+<p class="font-body-md text-body-md-mobile italic">"Separate your 'Needs' (flour, medicine, rent) from your 'Wants' (movies, snacks). Pay for needs first."</p>
+</div>
+<div class="flex items-start gap-4 pt-4 border-t border-outline-variant">
+<button class="w-12 h-12 flex-shrink-0 bg-secondary-container text-on-secondary-container rounded-full flex items-center justify-center active:scale-90 transition-transform shadow-sm" onclick="playAudio('step1')">
+<span class="material-symbols-outlined" data-weight="fill">volume_up</span>
+</button>
+<div class="flex-1">
+<h3 class="font-headline-md text-headline-md mb-2">The 50/30/20 Rule</h3>
+<ul class="space-y-2 list-none font-body-md text-body-md-mobile text-on-surface-variant">
+<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-primary"></span> 50% for Needs</li>
+<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-secondary"></span> 30% for Wants</li>
+<li class="flex items-center gap-2"><span class="w-2 h-2 rounded-full bg-tertiary"></span> 20% for Savings</li>
+</ul>
+</div>
+</div>
+</div>
+<div class="p-stack-md bg-surface-container-low flex justify-end gap-3">
+<button class="px-6 py-2 rounded-lg border border-secondary text-secondary font-label-lg text-label-lg hover:bg-surface-container-high transition-colors">Previous</button>
+<button class="px-6 py-2 rounded-lg bg-primary text-on-primary font-label-lg text-label-lg shadow hover:opacity-90 active:scale-95 transition-all">Mark as Complete</button>
+</div>
+</article>
+<!-- Sidebar Bento -->
+<aside class="space-y-6">
+<!-- AI Tutor Mini Card -->
+<div class="bg-primary-container text-on-primary-container p-stack-md rounded-xl shadow-sm border border-outline-variant relative overflow-hidden">
+<div class="relative z-10">
+<h4 class="font-headline-md text-headline-md mb-2 flex items-center gap-2">
+<span class="material-symbols-outlined">smart_toy</span> AI Tutor
+            </h4>
+<p class="font-body-md text-body-md-mobile opacity-90 mb-4">Confused about a term? Ask me anything about this lesson.</p>
+<button class="w-full bg-on-primary-container text-primary-container py-2 rounded-lg font-label-lg text-label-lg font-bold hover:brightness-110">Start Chat</button>
+</div>
+<div class="absolute top-[-10px] right-[-10px] opacity-20 transform rotate-12">
+<span class="material-symbols-outlined text-8xl">forum</span>
+</div>
+</div>
+<!-- Next Lessons List -->
+<div class="bg-surface-container-lowest p-stack-md rounded-xl border border-outline-variant shadow-sm">
+<h4 class="font-label-lg text-label-lg text-on-surface-variant mb-4 uppercase">Coming Up Next</h4>
+<div class="space-y-4">
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container transition-colors cursor-pointer opacity-70 group">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg group-hover:text-primary">Lesson 3: Why Savings Matter</p>
+<p class="text-[10px] text-on-surface-variant">Locked • 10 mins</p>
+</div>
+</div>
+<div class="flex items-center gap-3 p-2 rounded-lg hover:bg-surface-container transition-colors cursor-pointer opacity-70 group">
+<div class="w-10 h-10 rounded-full bg-surface-container-highest flex items-center justify-center text-on-surface-variant">
+<span class="material-symbols-outlined">lock</span>
+</div>
+<div>
+<p class="font-label-lg text-label-lg group-hover:text-primary">Lesson 4: Government Schemes</p>
+<p class="text-[10px] text-on-surface-variant">Locked • 15 mins</p>
+</div>
+</div>
+</div>
+</div>
+</aside>
+</div>
+</main>
+<!-- Footer -->
+<footer class="w-full px-container-margin py-stack-lg flex flex-col items-center gap-stack-md bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant">
+<div class="flex flex-col items-center gap-2">
+<span class="font-headline-md text-primary">ArthSaathi AI</span>
+<p class="text-on-surface-variant font-body-md text-body-md-mobile text-center">© 2024 ArthSaathi AI. Dependable &amp; Transparent Financial Guidance.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Security Badges</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md" href="#">Help Center</a>
+</div>
+</footer>
+<!-- Bottom Navigation Shell (Mobile only focus) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-sm md:hidden">
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1" href="#">
+<span class="material-symbols-outlined">school</span>
+<span class="font-label-md text-label-md">Learn</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Schemes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest p-2 rounded-xl transition-all" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">Talk to AI</span>
+</a>
+</nav>
+<script>
+    function playAudio(segment) {
+      // Mock audio feedback for visual demonstration
+      const btn = event.currentTarget;
+      const originalIcon = btn.innerHTML;
+      btn.innerHTML = '<span class="material-symbols-outlined animate-pulse">record_voice_over</span>';
+      
+      console.log('Playing audio for:', segment);
+      
+      // Simulate finish playing after 3 seconds
+      setTimeout(() => {
+        btn.innerHTML = originalIcon;
+      }, 3000);
+    }
+    
+    // Smooth interaction for Mark as Complete
+    document.querySelector('.bg-primary').addEventListener('click', function() {
+      this.innerText = 'Completed!';
+      this.classList.add('bg-secondary');
+      this.classList.remove('bg-primary');
+    });
+  </script>
+</body></html>

@@ -1,0 +1,315 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>ArthSaathi AI | Your Personal Financial Guide</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<script id="tailwind-config">
+      tailwind.config = {
+        darkMode: "class",
+        theme: {
+          extend: {
+            "colors": {
+                    "surface-container-low": "#f3f4f5",
+                    "primary-fixed": "#a3f69c",
+                    "on-primary-fixed-variant": "#005312",
+                    "on-tertiary-fixed": "#311300",
+                    "on-error": "#ffffff",
+                    "outline": "#707a6c",
+                    "on-secondary": "#ffffff",
+                    "on-error-container": "#93000a",
+                    "outline-variant": "#bfcaba",
+                    "error-container": "#ffdad6",
+                    "inverse-on-surface": "#f0f1f2",
+                    "on-tertiary": "#ffffff",
+                    "inverse-surface": "#2e3132",
+                    "tertiary-container": "#ad5600",
+                    "surface-container": "#edeeef",
+                    "on-background": "#191c1d",
+                    "tertiary-fixed-dim": "#ffb786",
+                    "primary-container": "#2e7d32",
+                    "error": "#ba1a1a",
+                    "surface-container-high": "#e7e8e9",
+                    "surface-container-highest": "#e1e3e4",
+                    "surface-variant": "#e1e3e4",
+                    "tertiary": "#884200",
+                    "tertiary-fixed": "#ffdcc6",
+                    "on-primary": "#ffffff",
+                    "surface-dim": "#d9dadb",
+                    "surface-bright": "#f8f9fa",
+                    "on-secondary-fixed-variant": "#00468c",
+                    "surface-container-lowest": "#ffffff",
+                    "on-surface": "#191c1d",
+                    "on-tertiary-container": "#ffeee6",
+                    "secondary-container": "#64a1ff",
+                    "on-primary-fixed": "#002204",
+                    "inverse-primary": "#88d982",
+                    "on-secondary-container": "#003670",
+                    "on-secondary-fixed": "#001b3d",
+                    "on-tertiary-fixed-variant": "#723600",
+                    "background": "#f8f9fa",
+                    "primary": "#0d631b",
+                    "surface": "#f8f9fa",
+                    "secondary": "#005db7",
+                    "surface-tint": "#1b6d24",
+                    "secondary-fixed-dim": "#a9c7ff",
+                    "on-primary-container": "#cbffc2",
+                    "on-surface-variant": "#40493d",
+                    "primary-fixed-dim": "#88d982",
+                    "secondary-fixed": "#d6e3ff"
+            },
+            "borderRadius": {
+                    "DEFAULT": "0.25rem",
+                    "lg": "0.5rem",
+                    "xl": "0.75rem",
+                    "full": "9999px"
+            },
+            "spacing": {
+                    "stack-sm": "12px",
+                    "stack-lg": "40px",
+                    "unit": "8px",
+                    "container-margin": "20px",
+                    "touch-target-min": "48px",
+                    "stack-md": "24px",
+                    "gutter": "16px"
+            },
+            "fontFamily": {
+                    "headline-md": ["Inter"],
+                    "label-lg": ["Inter"],
+                    "body-md": ["Inter"],
+                    "label-md": ["Inter"],
+                    "body-lg": ["Inter"],
+                    "headline-lg-mobile": ["Inter"],
+                    "headline-lg": ["Inter"],
+                    "body-lg-mobile": ["Inter"],
+                    "display-lg": ["Inter"]
+            },
+            "fontSize": {
+                    "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                    "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                    "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                    "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                    "headline-lg-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "700"}],
+                    "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                    "body-lg-mobile": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                    "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+            }
+          },
+        },
+      }
+    </script>
+<style>.material-symbols-outlined {
+    font-variation-settings: "FILL" 0, "wght" 400, "GRAD" 0, "opsz" 24
+    }
+.hero-pattern {
+    background-color: #f8f9fa;
+    background-image: url(https://www.transparenttextures.com/patterns/natural-paper.png);
+    position: relative
+    }
+.bg-illustration {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 40%;
+    opacity: 0.1;
+    pointer-events: none;
+    z-index: 0;
+    background-image: url(https://lh3.googleusercontent.com/aida-public/AB6AXuDeRzRwhILBOSnS-gW6jmAGUH8pIbvCxLH4lP1xaNJgQSjokqyqzSxvYgNc7_MUzPduNuM9IRlKeczDEL3VjpAPUyEiHqalU9BT2I2uMN7jmaVilHOlEjZWm5_VIupDArqtSVZdolNzI3xn4YSguCOmvo6eZpQKFWSNq9mvUcBY9Dq4yt8O_gqbktDetbXNfoNtX-7LVueaOyCl3Hqi7duuQYkjDae26DewLeLc93Z08ZYeD2qCKkp94vHGHQF2daipvxJ49sha4z8);
+    background-size: cover;
+    background-position: bottom;
+    mask-image: linear-gradient(to top, black, transparent)
+    }
+.bento-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 16px
+    }
+@media (min-width: 768px) {
+    .bento-grid {
+        grid-template-columns: repeat(12, 1fr)
+        }
+    }</style>
+</head>
+<body class="bg-background text-on-surface font-body-md selection:bg-primary-container selection:text-on-primary-container">
+<!-- TopAppBar -->
+<nav class="bg-surface dark:bg-surface-dim text-primary dark:text-inverse-primary border-b border-outline-variant dark:border-outline flex justify-between items-center w-full px-container-margin py-stack-sm sticky top-0 z-[60]">
+<div class="flex items-center gap-2">
+<span class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">ArthSaathi AI</span>
+</div>
+<div class="flex items-center gap-stack-sm">
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high transition-colors rounded-full" title="Select Language">language</button>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high transition-colors rounded-full">contrast</button>
+<button class="material-symbols-outlined p-2 hover:bg-surface-container-high transition-colors rounded-full">format_size</button>
+</div>
+</nav>
+<main class="relative">
+<!-- Hero Section -->
+<section class="hero-pattern pt-stack-lg pb-24 px-container-margin overflow-hidden flex flex-col items-center text-center">
+<div class="bg-illustration" data-alt="A subtle and artistic digital watercolor illustration of rural Indian landscape with lush green farms, swaying mango trees, and a traditional village silhouette at the horizon. The colors are muted pastels and earthy tones like sage green and warm ochre, creating a calm and dependable atmosphere that evokes feelings of growth and financial security. The lighting is soft morning sun, giving a hopeful and transparent feel to the entire scene."></div>
+<div class="relative z-10 max-w-2xl mx-auto flex flex-col gap-stack-sm">
+<div class="inline-flex items-center gap-2 self-center px-4 py-1 rounded-full bg-secondary-container text-on-secondary-container font-label-md text-label-md mb-2">
+<span class="material-symbols-outlined text-[18px]">verified</span>
+<span>Trusted by 10 Lakh+ Households</span>
+</div>
+<h1 class="font-display-lg text-display-lg text-on-surface leading-tight">
+                    Your Personal Financial Guide
+                </h1>
+<p class="font-body-lg-mobile text-body-lg-mobile md:font-body-lg md:text-body-lg text-on-surface-variant px-4">
+                    Humara AI aapko paise ki bachat aur sarkaari yojnaon ke baare mein sahi jaankari deta hai. Bilkul ek dost ki tarah.
+                </p>
+<div class="flex flex-col gap-4 mt-stack-md w-full sm:flex-row sm:justify-center">
+<button class="bg-primary text-on-primary h-touch-target-min px-8 rounded-xl font-headline-md text-headline-md shadow-sm active:scale-95 transition-transform flex items-center justify-center gap-2 group">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">smart_toy</span>
+                        Talk to AI
+                        <span class="material-symbols-outlined group-hover:translate-x-1 transition-transform">arrow_forward</span>
+</button>
+<button class="border-2 border-secondary text-secondary h-touch-target-min px-8 rounded-xl font-headline-md text-headline-md active:scale-95 transition-transform flex items-center justify-center gap-2">
+                        Learn About Money
+                    </button>
+</div>
+</div>
+</section>
+<!-- Main Content (Bento Grid Style) -->
+<section class="px-container-margin -mt-16 relative z-20 pb-stack-lg">
+<div class="bento-grid max-w-6xl mx-auto">
+<!-- Language Selector Card -->
+<div class="col-span-4 md:col-span-8 bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl flex flex-col gap-4">
+<div class="flex items-center justify-between">
+<h2 class="font-headline-md text-headline-md text-on-surface">Apni Bhasha Chune</h2>
+<span class="material-symbols-outlined text-secondary">translate</span>
+</div>
+<div class="flex flex-wrap gap-2">
+<button class="px-4 py-2 rounded-full border-2 border-primary bg-primary-container text-on-primary-container font-label-lg text-label-lg">English</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg">हिंदी</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg">বাংলা</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg">తెలుగు</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg">मराठी</button>
+<button class="px-4 py-2 rounded-full border border-outline text-on-surface hover:bg-surface-container-high transition-colors font-label-lg text-label-lg">தமிழ்</button>
+</div>
+</div>
+<!-- Security Badge Card -->
+<div class="col-span-4 md:col-span-4 bg-surface-container-lowest border border-outline-variant p-6 rounded-2xl flex flex-col items-center text-center gap-3">
+<div class="w-12 h-12 rounded-full bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">security</span>
+</div>
+<h3 class="font-headline-md text-headline-md">100% Safe</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Your data is locked like a digital locker.</p>
+<div class="mt-2 flex gap-4 grayscale opacity-70">
+<span class="material-symbols-outlined">verified_user</span>
+<span class="material-symbols-outlined">lock</span>
+</div>
+</div>
+<!-- Feature 1: AI Chat -->
+<div class="col-span-4 md:col-span-4 bg-surface-container-low p-6 rounded-2xl flex flex-col gap-4 border border-outline-variant/30">
+<div class="w-10 h-10 rounded-xl bg-tertiary-fixed flex items-center justify-center text-on-tertiary-fixed-variant">
+<span class="material-symbols-outlined">forum</span>
+</div>
+<h4 class="font-headline-md text-headline-md">Bol Kar Seekhein</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Just talk to us. No typing needed. Ask about savings or loans in your voice.</p>
+</div>
+<!-- Feature 2: Schemes -->
+<div class="col-span-4 md:col-span-4 bg-surface-container-low p-6 rounded-2xl flex flex-col gap-4 border border-outline-variant/30">
+<div class="w-10 h-10 rounded-xl bg-secondary-fixed flex items-center justify-center text-on-secondary-fixed-variant">
+<span class="material-symbols-outlined">account_balance</span>
+</div>
+<h4 class="font-headline-md text-headline-md">Sarkari Yojna</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Discover benefits you deserve. We help you apply for the right schemes easily.</p>
+</div>
+<!-- Feature 3: Goal Tracking -->
+<div class="col-span-4 md:col-span-4 bg-surface-container-low p-6 rounded-2xl flex flex-col gap-4 border border-outline-variant/30">
+<div class="w-10 h-10 rounded-xl bg-primary-fixed flex items-center justify-center text-on-primary-fixed-variant">
+<span class="material-symbols-outlined">flag</span>
+</div>
+<h4 class="font-headline-md text-headline-md">Apne Sapne</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Track your savings for a new tractor, child's school, or a home renovation.</p>
+</div>
+</div>
+</section>
+<!-- Success Progress Section -->
+<section class="bg-surface-container-lowest py-stack-lg border-y border-outline-variant">
+<div class="px-container-margin max-w-3xl mx-auto flex flex-col gap-stack-md">
+<div class="text-center">
+<h2 class="font-headline-lg text-headline-lg">Community Progress</h2>
+<p class="text-on-surface-variant">Together we are building a stronger Bharat.</p>
+</div>
+<div class="bg-surface p-6 rounded-2xl border border-outline-variant">
+<div class="flex justify-between mb-2">
+<span class="font-label-lg text-label-lg">Total Savings Goal Met</span>
+<span class="font-label-lg text-label-lg text-primary">₹8.5 Cr</span>
+</div>
+<div class="w-full bg-surface-container-high h-4 rounded-full overflow-hidden">
+<div class="bg-primary h-full rounded-full transition-all duration-1000" style="width: 75%"></div>
+</div>
+<div class="flex justify-between mt-2 text-on-surface-variant font-label-md text-label-md">
+<span>Started in 2023</span>
+<span>Goal: ₹10 Cr</span>
+</div>
+</div>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-container-margin py-stack-lg flex flex-col items-center gap-stack-md bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant text-secondary dark:text-secondary-fixed">
+<div class="flex flex-col items-center gap-2">
+<span class="font-headline-md text-primary">ArthSaathi AI</span>
+<p class="font-body-md text-body-md-mobile text-on-surface-variant text-center px-4">© 2024 ArthSaathi AI. Dependable &amp; Transparent Financial Guidance.</p>
+</div>
+<div class="flex flex-wrap justify-center gap-gutter">
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Security Badges</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors cursor-pointer" href="#">Help Center</a>
+</div>
+<div class="flex gap-4 mt-2">
+<div class="p-2 bg-surface-container-high rounded-full">
+<img alt="Facebook" class="opacity-50 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuCJn1TebxRHGbuG8MlteAtql0F3lmhA-wRir1DBV03AByZd5aCE3wZ9jMeuh_ft6LsqyGJqiGii7HVNrEEhFQk56_PO1OLUnSF2LpZbYnuqmNCcWLob-yS1_OUv-lI_SqZmmB_Zpmg3fLdyP-vRO-zqbPH_y2RECg5WRSjK570GF1XQz5za-Ks_9sZ1Vz18UvPTdAxrD-ikOPSFEEyKBJdcExl81tbiCz8InVBOkzuX2VvAchKXNfdnrnV0AxXt1G3anYMk79KfeWY"/>
+</div>
+<div class="p-2 bg-surface-container-high rounded-full">
+<img alt="WhatsApp" class="opacity-50 grayscale" src="https://lh3.googleusercontent.com/aida-public/AB6AXuDe5Fiikf1q1ZOve-2h45_t4YKVPonUFDPRRvNv_VZjK-5Gp2SJI2Z6NzvCe3n-Km1BCQjOO4_VtF8Em9ydnONa1rFqHa6y22ILmm_H9ZjvtKCzpz1l_tB_JDcNY3H9oe2Y2coXXvG-U0oyISKAUMewoylaEXiV4GgpqXha-nZd6Rs0slmJo3Uee_iPfQmObIBdd4XS4pAPbgU_ME7ihgLQMeedGe1M2o9vIoNN0mod01d2gqTddQl-7p_YRPQtoiM1muqcT4QxDyg"/>
+</div>
+</div>
+</footer>
+<!-- BottomNavBar (Mobile Only) -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 md:hidden bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-sm">
+<a class="flex flex-col items-center justify-center bg-primary-container text-on-primary-container rounded-xl px-4 py-1 active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined" style="font-variation-settings: 'FILL' 1;">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Schemes</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">flag</span>
+<span class="font-label-md text-label-md">My Goals</span>
+</a>
+<a class="flex flex-col items-center justify-center text-on-surface-variant active:scale-90 transition-transform" href="#">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">Talk to AI</span>
+</a>
+</nav>
+<!-- FAB (Only on Home/Main) -->
+<button class="fixed bottom-24 right-container-margin z-[55] w-14 h-14 bg-primary text-on-primary rounded-full shadow-[0px_4px_12px_rgba(0,0,0,0.08)] flex items-center justify-center active:scale-90 transition-transform md:hidden">
+<span class="material-symbols-outlined text-[32px]" style="font-variation-settings: 'FILL' 1;">mic</span>
+</button>
+<script>
+        // Micro-interaction for language selection
+        const langButtons = document.querySelectorAll('.bento-grid button');
+        langButtons.forEach(btn => {
+            btn.addEventListener('click', () => {
+                langButtons.forEach(b => {
+                    b.classList.remove('bg-primary-container', 'text-on-primary-container', 'border-primary', 'border-2');
+                    b.classList.add('border-outline', 'text-on-surface', 'border');
+                });
+                btn.classList.add('bg-primary-container', 'text-on-primary-container', 'border-primary', 'border-2');
+                btn.classList.remove('border-outline', 'text-on-surface', 'border');
+            });
+        });
+    </script>
+</body></html>

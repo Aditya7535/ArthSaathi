@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+
+<html class="light" lang="en"><head>
+<meta charset="utf-8"/>
+<meta content="width=device-width, initial-scale=1.0" name="viewport"/>
+<title>Scam Alert Center | ArthSaathi AI</title>
+<script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=swap" rel="stylesheet"/>
+<style>
+        .material-symbols-outlined {
+            font-variation-settings: 'FILL' 0, 'wght' 400, 'GRAD' 0, 'opsz' 24;
+        }
+        .scam-gradient {
+            background: linear-gradient(135deg, #ba1a1a 0%, #884200 100%);
+        }
+        .glass-card {
+            background: rgba(255, 255, 255, 0.9);
+            backdrop-filter: blur(8px);
+        }
+    </style>
+<script id="tailwind-config">
+        tailwind.config = {
+          darkMode: "class",
+          theme: {
+            extend: {
+              "colors": {
+                      "surface-container-low": "#f3f4f5",
+                      "primary-fixed": "#a3f69c",
+                      "on-primary-fixed-variant": "#005312",
+                      "on-tertiary-fixed": "#311300",
+                      "on-error": "#ffffff",
+                      "outline": "#707a6c",
+                      "on-secondary": "#ffffff",
+                      "on-error-container": "#93000a",
+                      "outline-variant": "#bfcaba",
+                      "error-container": "#ffdad6",
+                      "inverse-on-surface": "#f0f1f2",
+                      "on-tertiary": "#ffffff",
+                      "inverse-surface": "#2e3132",
+                      "tertiary-container": "#ad5600",
+                      "surface-container": "#edeeef",
+                      "on-background": "#191c1d",
+                      "tertiary-fixed-dim": "#ffb786",
+                      "primary-container": "#2e7d32",
+                      "error": "#ba1a1a",
+                      "surface-container-high": "#e7e8e9",
+                      "surface-container-highest": "#e1e3e4",
+                      "surface-variant": "#e1e3e4",
+                      "tertiary": "#884200",
+                      "tertiary-fixed": "#ffdcc6",
+                      "on-primary": "#ffffff",
+                      "surface-dim": "#d9dadb",
+                      "surface-bright": "#f8f9fa",
+                      "on-secondary-fixed-variant": "#00468c",
+                      "surface-container-lowest": "#ffffff",
+                      "on-surface": "#191c1d",
+                      "on-tertiary-container": "#ffeee6",
+                      "secondary-container": "#64a1ff",
+                      "on-primary-fixed": "#002204",
+                      "inverse-primary": "#88d982",
+                      "on-secondary-container": "#003670",
+                      "on-secondary-fixed": "#001b3d",
+                      "on-tertiary-fixed-variant": "#723600",
+                      "background": "#f8f9fa",
+                      "primary": "#0d631b",
+                      "surface": "#f8f9fa",
+                      "secondary": "#005db7",
+                      "surface-tint": "#1b6d24",
+                      "secondary-fixed-dim": "#a9c7ff",
+                      "on-primary-container": "#cbffc2",
+                      "on-surface-variant": "#40493d",
+                      "primary-fixed-dim": "#88d982",
+                      "secondary-fixed": "#d6e3ff"
+              },
+              "borderRadius": {
+                      "DEFAULT": "0.25rem",
+                      "lg": "0.5rem",
+                      "xl": "0.75rem",
+                      "full": "9999px"
+              },
+              "spacing": {
+                      "stack-sm": "12px",
+                      "stack-lg": "40px",
+                      "unit": "8px",
+                      "container-margin": "20px",
+                      "touch-target-min": "48px",
+                      "stack-md": "24px",
+                      "gutter": "16px"
+              },
+              "fontFamily": {
+                      "headline-md": ["Inter"],
+                      "label-lg": ["Inter"],
+                      "body-md": ["Inter"],
+                      "label-md": ["Inter"],
+                      "body-lg": ["Inter"],
+                      "headline-lg-mobile": ["Inter"],
+                      "headline-lg": ["Inter"],
+                      "body-lg-mobile": ["Inter"],
+                      "display-lg": ["Inter"]
+              },
+              "fontSize": {
+                      "headline-md": ["20px", {"lineHeight": "28px", "fontWeight": "600"}],
+                      "label-lg": ["14px", {"lineHeight": "20px", "letterSpacing": "0.01em", "fontWeight": "600"}],
+                      "body-md": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "label-md": ["12px", {"lineHeight": "16px", "fontWeight": "500"}],
+                      "body-lg": ["18px", {"lineHeight": "26px", "fontWeight": "400"}],
+                      "headline-lg-mobile": ["22px", {"lineHeight": "30px", "fontWeight": "700"}],
+                      "headline-lg": ["24px", {"lineHeight": "32px", "fontWeight": "700"}],
+                      "body-lg-mobile": ["16px", {"lineHeight": "24px", "fontWeight": "400"}],
+                      "display-lg": ["32px", {"lineHeight": "40px", "letterSpacing": "-0.02em", "fontWeight": "700"}]
+              }
+            },
+          },
+        }
+      </script>
+</head>
+<body class="bg-background text-on-surface min-h-screen pb-24">
+<!-- Top App Bar -->
+<header class="bg-surface dark:bg-surface-dim text-primary dark:text-inverse-primary border-b border-outline-variant dark:border-outline docked full-width top-0 z-50">
+<div class="flex justify-between items-center w-full px-container-margin py-stack-sm">
+<h1 class="font-headline-lg-mobile text-headline-lg-mobile text-primary dark:text-primary-fixed">ArthSaathi AI</h1>
+<div class="flex gap-4">
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined">language</span>
+</button>
+<button class="hover:bg-surface-container-high transition-colors p-2 rounded-full active:scale-95 duration-100">
+<span class="material-symbols-outlined">format_size</span>
+</button>
+</div>
+</div>
+</header>
+<main class="max-w-4xl mx-auto px-container-margin py-stack-md space-y-stack-md">
+<!-- Hero Section / Urgent Alert -->
+<section class="rounded-xl overflow-hidden shadow-sm border border-outline-variant bg-error-container p-stack-md flex flex-col md:flex-row items-center gap-6">
+<div class="flex-shrink-0 bg-on-error-container text-error-container p-4 rounded-full">
+<span class="material-symbols-outlined text-[48px]" style="font-variation-settings: 'FILL' 1;">warning</span>
+</div>
+<div class="text-center md:text-left flex-1">
+<h2 class="font-headline-lg text-headline-lg text-on-error-container mb-2">Suspicious Message?</h2>
+<p class="font-body-md text-body-md text-on-error-container opacity-90">Don't click! Upload a screenshot or copy the text. Our AI will check if it's a scam in seconds.</p>
+</div>
+</section>
+<!-- Upload Bento Grid -->
+<div class="grid grid-cols-1 md:grid-cols-12 gap-stack-md">
+<!-- Primary Upload Card -->
+<div class="md:col-span-8 bg-surface-container-lowest border-2 border-dashed border-tertiary rounded-xl p-stack-lg flex flex-col items-center justify-center text-center space-y-4 hover:bg-tertiary-fixed transition-colors cursor-pointer group" id="upload-zone">
+<div class="w-16 h-16 bg-tertiary-fixed text-tertiary rounded-full flex items-center justify-center group-hover:scale-110 transition-transform">
+<span class="material-symbols-outlined text-[32px]">upload_file</span>
+</div>
+<div>
+<h3 class="font-headline-md text-headline-md text-tertiary">Tap to Upload Screenshot</h3>
+<p class="font-body-md text-body-md text-on-surface-variant">Works for WhatsApp, SMS, or Email messages</p>
+</div>
+<input accept="image/*" class="hidden" id="file-input" type="file"/>
+<button class="bg-tertiary text-on-tertiary px-8 py-3 rounded-full font-label-lg active:scale-95 transition-transform">
+                    Choose File
+                </button>
+</div>
+<!-- AI Status Card -->
+<div class="md:col-span-4 bg-primary text-on-primary rounded-xl p-stack-md flex flex-col justify-between">
+<div>
+<span class="material-symbols-outlined text-primary-fixed mb-2" style="font-variation-settings: 'FILL' 1;">security</span>
+<h3 class="font-headline-md text-headline-md mb-2">Live Analysis</h3>
+<p class="text-label-md opacity-80">98% of local scams identified by our community database.</p>
+</div>
+<div class="mt-4 p-4 bg-primary-container rounded-lg border border-primary-fixed/20">
+<div class="flex justify-between text-label-md mb-1">
+<span>Safe Browsing</span>
+<span>Active</span>
+</div>
+<div class="w-full bg-on-primary/20 h-2 rounded-full overflow-hidden">
+<div class="bg-primary-fixed h-full w-[85%]"></div>
+</div>
+</div>
+</div>
+</div>
+<!-- Common Scams Section -->
+<section class="space-y-stack-sm">
+<h2 class="font-headline-lg text-headline-lg px-2">Common Scams to Avoid</h2>
+<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-gutter">
+<!-- Scam Card 1 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-stack-md flex flex-col gap-4">
+<div class="w-12 h-12 rounded-lg bg-error-container text-error flex items-center justify-center">
+<span class="material-symbols-outlined">redeem</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Fake Lottery</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Messages saying you won ₹25 Lakhs. They ask for "fees" first. Remember: Real lotteries never ask for money to give money.</p>
+</div>
+</div>
+<!-- Scam Card 2 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-stack-md flex flex-col gap-4">
+<div class="w-12 h-12 rounded-lg bg-tertiary-fixed text-tertiary flex items-center justify-center">
+<span class="material-symbols-outlined">link</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">KYC Updates</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Links that look like your bank but steal your password. Banks never ask for OTP or PIN over SMS links.</p>
+</div>
+</div>
+<!-- Scam Card 3 -->
+<div class="bg-surface-container-low border border-outline-variant rounded-xl p-stack-md flex flex-col gap-4">
+<div class="w-12 h-12 rounded-lg bg-secondary-fixed text-secondary flex items-center justify-center">
+<span class="material-symbols-outlined">person_alert</span>
+</div>
+<div>
+<h4 class="font-headline-md text-headline-md text-on-surface mb-1">Fake Officials</h4>
+<p class="font-body-md text-body-md text-on-surface-variant">Callers pretending to be Police or Electricity Board demanding immediate payment. Hang up and call official numbers.</p>
+</div>
+</div>
+</div>
+</section>
+<!-- Safety Tips -->
+<section class="bg-surface-container-highest rounded-2xl p-stack-md">
+<div class="flex items-center gap-3 mb-stack-md">
+<span class="material-symbols-outlined text-primary text-[28px]">verified_user</span>
+<h2 class="font-headline-lg text-headline-lg">Stay Safe Always</h2>
+</div>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-stack-md">
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="font-body-md text-body-md">Never share your <strong>OTP, PIN, or Password</strong> with anyone.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="font-body-md text-body-md">Don't click on links sent by unknown numbers.</span>
+</li>
+</ul>
+<ul class="space-y-4">
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="font-body-md text-body-md">Check the "Green Tick" on official WhatsApp accounts.</span>
+</li>
+<li class="flex gap-3">
+<span class="material-symbols-outlined text-primary">check_circle</span>
+<span class="font-body-md text-body-md">When in doubt, use <strong>ArthSaathi AI</strong> to verify.</span>
+</li>
+</ul>
+</div>
+</section>
+<!-- Dynamic Scam Map / Stats -->
+<section class="relative h-64 rounded-xl overflow-hidden border border-outline-variant">
+<div class="absolute inset-0 bg-surface-container-high flex items-center justify-center overflow-hidden">
+<img alt="Scam Trends Map" class="w-full h-full object-cover opacity-50 grayscale" data-alt="A stylized digital map of India with red glowing pulse points indicating areas with high scam report activity. The lighting is low and serious, creating a high-tech security atmosphere. The overall style is institutional and professional with data-overlay aesthetics. Soft shadows and high contrast help emphasize the alert points." src="https://lh3.googleusercontent.com/aida-public/AB6AXuDb3N3-IUlgnx5Hg4drEadV1q9AvsedQ_p1Da6E658s8kMcDn_29Vm6JtVBBDu7-tKjAc3X8hHazRxuwykLyLiKx4Y2w6SwPokgFdKR1DrKShVE6nZHCbJNLjaDs2YbYQNnyu1IXMLSq_jEv4L7X7KBqAn9_SZz_9vyv23jf4A5Kgz7t_Sj_bSd0R9VpAJ_tkxSYBEP8jPGKejbdKP3S6zH5TU7VizjM5RsHlkBHzknLwXHvJV_UDROFopJslBt4Iu3WjG6pI4h0jE"/>
+<div class="absolute inset-0 bg-gradient-to-t from-surface to-transparent"></div>
+</div>
+<div class="absolute bottom-4 left-4 right-4 flex justify-between items-end">
+<div class="bg-surface/90 backdrop-blur p-4 rounded-lg shadow-sm border border-outline-variant">
+<p class="text-label-md text-on-surface-variant uppercase tracking-wider">Reports Today</p>
+<p class="text-headline-lg text-error">4,281</p>
+</div>
+<button class="bg-secondary text-on-secondary px-6 py-2 rounded-full font-label-lg shadow-md hover:scale-105 transition-transform active:scale-95">
+                    View Local Alerts
+                </button>
+</div>
+</section>
+</main>
+<!-- Footer -->
+<footer class="w-full px-container-margin py-stack-lg flex flex-col items-center gap-stack-md bg-surface-container-lowest dark:bg-surface-container-low border-t border-outline-variant">
+<div class="font-headline-md text-primary">ArthSaathi AI</div>
+<div class="flex flex-wrap justify-center gap-6">
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md-mobile" href="#">About Us</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md-mobile" href="#">Privacy Policy</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md-mobile" href="#">Security Badges</a>
+<a class="text-on-surface-variant hover:text-primary transition-colors font-body-md text-body-md-mobile" href="#">Help Center</a>
+</div>
+<p class="text-on-surface-variant font-body-md text-body-md-mobile text-center">© 2024 ArthSaathi AI. Dependable &amp; Transparent Financial Guidance.</p>
+</footer>
+<!-- Bottom Navigation Bar -->
+<nav class="fixed bottom-0 left-0 w-full z-50 flex justify-around items-center px-2 py-2 bg-surface dark:bg-surface-dim border-t border-outline-variant dark:border-outline shadow-sm">
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-1 transition-transform active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">home</span>
+<span class="font-label-md text-label-md">Home</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-1 transition-transform active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">account_balance</span>
+<span class="font-label-md text-label-md">Schemes</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-1 transition-transform active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">flag</span>
+<span class="font-label-md text-label-md">My Goals</span>
+</div>
+<div class="flex flex-col items-center justify-center text-on-surface-variant hover:bg-surface-container-highest rounded-xl px-4 py-1 transition-transform active:scale-90 cursor-pointer">
+<span class="material-symbols-outlined">smart_toy</span>
+<span class="font-label-md text-label-md">Talk to AI</span>
+</div>
+</nav>
+<script>
+        const uploadZone = document.getElementById('upload-zone');
+        const fileInput = document.getElementById('file-input');
+
+        uploadZone.addEventListener('click', () => {
+            fileInput.click();
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                const fileName = e.target.files[0].name;
+                uploadZone.querySelector('h3').textContent = 'Analyzing...';
+                uploadZone.querySelector('p').textContent = `Checking ${fileName}`;
+                uploadZone.classList.add('bg-primary-container', 'text-on-primary-container');
+                
+                setTimeout(() => {
+                    alert('AI Analysis Complete: This message looks like a common "Fake Prize" scam. Please do not reply or click any links.');
+                    uploadZone.querySelector('h3').textContent = 'Scan Another Message';
+                    uploadZone.querySelector('p').textContent = 'Works for WhatsApp, SMS, or Email messages';
+                    uploadZone.classList.remove('bg-primary-container', 'text-on-primary-container');
+                }, 1500);
+            }
+        });
+
+        // Simple parallax or float animation for the map glow
+        document.addEventListener('mousemove', (e) => {
+            const amount = 5;
+            const x = (e.clientX / window.innerWidth - 0.5) * amount;
+            const y = (e.clientY / window.innerHeight - 0.5) * amount;
+            const mapImg = document.querySelector('img[alt="Scam Trends Map"]');
+            if (mapImg) {
+                mapImg.style.transform = `scale(1.1) translate(${x}px, ${y}px)`;
+            }
+        });
+    </script>
+</body></html>
